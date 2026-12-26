@@ -77,7 +77,7 @@ img,svg{display:block;max-width:100%}
 .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mobile-menu{position:fixed;inset:76px 0 0;z-index:110;background:rgba(7,8,12,.97);backdrop-filter:blur(20px);padding:28px 24px 40px;display:flex;flex-direction:column;gap:8px;transform:translateY(-112%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.mobile-menu{position:fixed;inset:76px 0 0;z-index:110;background:rgba(7,8,12,.97);backdrop-filter:blur(20px);padding:28px 24px 40px;display:flex;flex-direction:column;gap:8px;transform:translateY(-112%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mobile-menu.open{transform:translateY(0);visibility:visible}
 .mobile-menu a.m-link{font-size:24px;font-weight:700;padding:14px 6px;border-bottom:1px solid var(--border);color:var(--text)}
 .mobile-menu .btn{margin-top:20px;justify-content:center}
@@ -217,7 +217,7 @@ img,svg{display:block;max-width:100%}
 .seg{display:inline-flex;padding:5px;border-radius:999px;border:1px solid var(--border);background:rgba(17,20,29,.7);gap:4px}
 .seg button{border:0;background:transparent;color:var(--muted);padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;transition:background .25s,color .25s}
 .seg button[aria-selected="true"]{background:rgba(139,108,255,.22);color:var(--text);box-shadow:0 0 0 1px var(--border-strong) inset}
-.compare-panel{border-radius:26px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:44px;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;position:relative;overflow:hidden}
+.compare-panel{border-radius:26px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:44px;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;position:relative;overflow:hidden;touch-action:pan-y}
 .compare-panel.good{border-color:var(--border-strong);box-shadow:0 0 80px rgba(139,108,255,.12)}
 .compare-panel[hidden]{display:none}
 .compare-panel .tag{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -310,7 +310,7 @@ img,svg{display:block;max-width:100%}
 .copy-status{font-size:12.5px;color:var(--cyan);min-height:18px;margin-top:8px}
 /* ---------- charts 3D ---------- */
 .charts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.chart-card{padding:26px;cursor:grab}
+.chart-card{padding:26px;cursor:grab;touch-action:auto}
 .chart-card.dragging{cursor:grabbing}
 .chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .chart-head h3{font-size:21px;font-weight:700;line-height:1.2;margin:0}
@@ -406,9 +406,9 @@ img,svg{display:block;max-width:100%}
   .section{padding:84px 0}
   .section-tight{padding:68px 0}
   .hero{padding:128px 0 70px;min-height:auto}
-  .benefits-grid,.features-grid,.why-grid,.process-grid,.value-grid{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:16px;padding:16px 18px 22px 0;margin:-12px -18px 0 0;scrollbar-width:none}
+  .benefits-grid,.features-grid,.why-grid,.process-grid,.value-grid{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:16px;padding:16px 18px 22px 0;margin:-12px -18px 0 0;scrollbar-width:none}
   .benefits-grid::-webkit-scrollbar,.features-grid::-webkit-scrollbar,.why-grid::-webkit-scrollbar,.process-grid::-webkit-scrollbar,.value-grid::-webkit-scrollbar{display:none}
-  .benefits-grid > .card,.features-grid > .card,.why-grid > .card,.process-grid > .card,.value-grid > .card{flex:0 0 78vw;max-width:330px;scroll-snap-align:start;aspect-ratio:1/1;grid-column:auto}
+  .benefits-grid > .card,.features-grid > .card,.why-grid > .card,.process-grid > .card,.value-grid > .card{flex:0 0 78vw;max-width:330px;scroll-snap-align:start;aspect-ratio:1/1;grid-column:auto;touch-action:pan-x pan-y;cursor:default}
   .charts-grid{grid-template-columns:repeat(2,1fr);gap:16px}
 }
 @media (max-width:640px){
@@ -430,9 +430,22 @@ img,svg{display:block;max-width:100%}
   .stage-glow{width:320px;height:320px}
   .stage-hint{bottom:-4px;font-size:10px;padding:6px 11px}
   .benefit-lg,.benefit-sm{grid-column:auto}
-  .benefit-visual{position:absolute;right:22px;bottom:18px;width:130px;height:76px;margin-top:0}
-  .step-card{grid-column:auto;padding:26px}
-  .step-card h3{margin-top:14px}
+  .benefit-lg .benefit-visual{display:none}
+  .benefits-grid > .card,.features-grid > .card,.why-grid > .card,.process-grid > .card,.value-grid > .card{flex:0 0 86vw;max-width:330px;padding:22px}
+  .benefits-grid .icon-box,.features-grid .icon-box,.why-grid .icon-box,.value-grid .icon-box{width:44px;height:44px;border-radius:12px}
+  .benefits-grid .icon-box svg,.features-grid .icon-box svg,.why-grid .icon-box svg,.value-grid .icon-box svg{width:22px;height:22px}
+  .benefit-lg h3,.benefit-sm h3{font-size:21px;margin-top:12px}
+  .benefit-lg p,.benefit-sm p,.feature-card p,.why-card p,.value-card p{font-size:14px;line-height:1.45;margin-top:8px}
+  .feature-head{gap:12px}
+  .feature-head h3{font-size:19px;margin:0}
+  .why-card h3{font-size:19px;margin-top:12px}
+  .service-tags{margin-top:10px;gap:5px}
+  .service-tags span{font-size:9.5px;padding:4px 7px}
+  .value-card h3{font-size:18px;margin-top:12px}
+  .step-card{grid-column:auto;padding:22px}
+  .step-card h3{margin-top:10px;font-size:20px}
+  .step-card p{font-size:14px}
+  .step-num{font-size:32px}
   .charts-grid{grid-template-columns:1fr;gap:16px}
   .compare-panel{padding:24px}
   .compare-list li{font-size:15.5px}
@@ -575,7 +588,7 @@ img,svg{display:block;max-width:100%}
       </div>
       <div class="float-badge"><i></i>Заявки не теряются</div>
       </div>
-      <div class="stage-hint"><b>3D</b> покрутите объект — потяните мышью</div>
+      <div class="stage-hint"><b>3D</b> покрутите объект — потяните в сторону</div>
     </div>
   </div>
 </section>
@@ -597,7 +610,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>польза сайта</span>
       <h2 class="section-title">Что сайт приносит бизнесу</h2>
       <p class="lead">Пять понятных причин — коротко и без воды.</p>
-      <div class="drag-hint"><b>3D</b> потяните карточку, чтобы повернуть</div>
+      <div class="drag-hint"><b>3D</b> свайпайте и поворачивайте карточки</div>
     </div>
     <div class="benefits-grid">
       <article class="card benefit-lg reveal tilt">
@@ -763,7 +776,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>возможности</span>
       <h2 class="section-title">Сайт — это не только заявки</h2>
       <p class="lead">Ещё и удобная витрина для вашего бизнеса, которая работает каждый день.</p>
-      <div class="drag-hint"><b>3D</b> карточки можно вращать — потяните за любую</div>
+      <div class="drag-hint"><b>3D</b> свайпайте карточки и поворачивайте</div>
     </div>
     <div class="features-grid">
       <article class="card feature-card reveal tilt">
@@ -800,7 +813,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>обо мне</span>
       <h2 class="section-title">Почему заказать у меня</h2>
       <p class="lead">Сайты, автоматизация, SEO и реклама — в одних руках. Без сложных терминов и лишних подрядчиков.</p>
-      <div class="drag-hint"><b>3D</b> поверните карточку — наведите или потяните</div>
+      <div class="drag-hint"><b>3D</b> свайпайте и поворачивайте карточки</div>
     </div>
     <div class="why-grid">
       <article class="card why-card reveal tilt">
@@ -849,7 +862,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>этапы</span>
       <h2 class="section-title">Как проходит работа</h2>
       <p class="lead">Пять шагов до работающего сайта. Вы всегда знаете, что происходит.</p>
-      <div class="drag-hint"><b>3D</b> потяните карточку, чтобы повернуть шаг</div>
+      <div class="drag-hint"><b>3D</b> свайпайте шаги и поворачивайте</div>
     </div>
     <div class="process-grid">
       <div class="process-line" aria-hidden="true"></div>
@@ -963,7 +976,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>честно о цене</span>
       <h2 class="section-title">За что вы платите</h2>
       <p class="lead">Не за страницы — за результат. Вот из чего складывается работа.</p>
-      <div class="drag-hint"><b>3D</b> покрутите карточки — потяните за любую</div>
+      <div class="drag-hint"><b>3D</b> свайпайте и поворачивайте карточки</div>
     </div>
     <div class="value-grid">
       <article class="card value-card reveal tilt">
@@ -1485,20 +1498,22 @@ img,svg{display:block;max-width:100%}
   /* свайп по блоку «Без сайта / С сайтом» */
   var compareSection = $('#compare');
   if (compareSection && tabBad && tabGood) {
-    var cmpSX = 0, cmpSY = 0, cmpDown = false;
+    var cmpSX = 0, cmpSY = 0, cmpDown = false, cmpId = null;
     compareSection.addEventListener('pointerdown', function (e) {
       if (e.target.closest && e.target.closest('.seg')) return;
-      cmpDown = true; cmpSX = e.clientX; cmpSY = e.clientY;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      cmpDown = true; cmpSX = e.clientX; cmpSY = e.clientY; cmpId = e.pointerId;
+      try { compareSection.setPointerCapture(e.pointerId); } catch (err) {}
     });
     compareSection.addEventListener('pointerup', function (e) {
-      if (!cmpDown) return;
-      cmpDown = false;
+      if (!cmpDown || e.pointerId !== cmpId) return;
+      cmpDown = false; cmpId = null;
       var dx = e.clientX - cmpSX, dy = e.clientY - cmpSY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
         showCompare(dx < 0);
       }
     });
-    compareSection.addEventListener('pointercancel', function () { cmpDown = false; });
+    compareSection.addEventListener('pointercancel', function () { cmpDown = false; cmpId = null; });
   }
 
   /* ---------- flow step auto highlight + phone in-view ---------- */
