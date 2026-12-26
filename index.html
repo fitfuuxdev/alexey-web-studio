@@ -131,12 +131,17 @@ img,svg{display:block;max-width:100%}
 .stat b{display:block;font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em}
 .stat span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px}
 /* hero visual */
-.hero-stage{position:relative;perspective:1200px;min-height:560px;display:flex;align-items:center;justify-content:center;--rx:0;--ry:0}
+.hero-stage{position:relative;perspective:1400px;perspective-origin:50% 46%;min-height:620px;display:flex;align-items:center;justify-content:center;--rx:2;--ry:-7;touch-action:pan-y;cursor:grab;user-select:none}
+.hero-stage.dragging{cursor:grabbing}
+.stage-obj{position:relative;width:100%;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;transform:rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg));transition:transform .22s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.hero-stage.dragging .stage-obj{transition:none}
 .stage-ring{position:absolute;width:540px;height:540px;border-radius:50%;border:1px solid rgba(167,139,250,.16);pointer-events:none}
 .stage-ring.r2{width:410px;height:410px;border-color:rgba(92,225,230,.12);border-style:dashed;animation:spin 44s linear infinite}
 .stage-glow{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(139,108,255,.34),transparent 66%);filter:blur(40px);pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.browser{position:relative;width:min(100%,520px);border-radius:20px;background:linear-gradient(180deg,#141826,#0d1018);border:1px solid rgba(255,255,255,.11);box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset,0 0 80px rgba(139,108,255,.16);overflow:hidden;transform:rotateY(calc(var(--ry)*1deg)) rotateX(calc(var(--rx)*1deg));transition:transform .2s ease-out;will-change:transform}
+.browser{position:relative;width:min(100%,520px);border-radius:20px;background:linear-gradient(180deg,#141826,#0d1018);border:1px solid rgba(255,255,255,.11);box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset,0 0 80px rgba(139,108,255,.16);overflow:hidden;transform:translateZ(0);transform-style:preserve-3d;will-change:transform}
+.stage-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:rgba(17,20,29,.72);backdrop-filter:blur(8px);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none;z-index:4}
+.stage-hint b{color:var(--accent-2);font-weight:600}
 .browser-top{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
 .dots{display:flex;gap:6px}
 .dots i{width:9px;height:9px;border-radius:50%;background:#3a3f52}
@@ -161,15 +166,15 @@ img,svg{display:block;max-width:100%}
 .fake-card i{display:block;width:18px;height:18px;border-radius:6px;background:rgba(139,108,255,.3)}
 .fake-card b{display:block;width:72%;height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:9px}
 .fake-card span{display:block;width:48%;height:4px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:5px}
-.float-card{position:absolute;left:-22px;bottom:26px;z-index:3;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(17,20,29,.9);border:1px solid var(--border-strong);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(139,108,255,.18);animation:floatCard 5.5s ease-in-out infinite}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float-card{--z:74px;position:absolute;left:-22px;bottom:26px;z-index:3;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(17,20,29,.9);border:1px solid var(--border-strong);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(139,108,255,.18);animation:floatCard 5.5s ease-in-out infinite}
+@keyframes floatCard{0%,100%{transform:translate3d(0,0,var(--z))}50%{transform:translate3d(0,-10px,var(--z))}}
 .avatar{width:36px;height:36px;border-radius:50%;background:rgba(139,108,255,.22);border:1px solid var(--border-strong);color:var(--accent-2);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
 .float-card .fc-top{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
 .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(92,225,230,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(92,225,230,0)}100%{box-shadow:0 0 0 0 rgba(92,225,230,0)}}
 .float-card b{display:block;font-size:14px;margin-top:4px}
 .float-card span.fc-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.float-badge{position:absolute;right:-14px;top:44px;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(17,20,29,.9);border:1px solid var(--border);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:floatCard 6.5s ease-in-out infinite reverse}
+.float-badge{--z:58px;position:absolute;right:-14px;top:44px;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(17,20,29,.9);border:1px solid var(--border);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:floatCard 6.5s ease-in-out infinite reverse}
 .float-badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 /* ---------- marquee ---------- */
 .marquee{width:100%;max-width:100vw;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;background:rgba(11,13,20,.6);position:relative;z-index:2;contain:paint}
@@ -180,12 +185,15 @@ img,svg{display:block;max-width:100%}
 .marquee i{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8;flex:none}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
+.drag-hint{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(17,20,29,.6);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drag-hint b{color:var(--accent-2);font-weight:600}
 /* ---------- generic cards ---------- */
-.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.016));border:1px solid var(--border);border-radius:var(--radius);padding:30px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(139,108,255,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.016));border:1px solid var(--border);border-radius:var(--radius);padding:30px;overflow:visible;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;will-change:transform;transition:border-color .35s,box-shadow .35s,transform .18s ease-out;backface-visibility:visible}
+.card.dragging{cursor:grabbing;transition:border-color .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(139,108,255,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none;transform:translateZ(0)}
 .card:hover{border-color:var(--border-strong);box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 40px rgba(139,108,255,.08)}
 .card:hover::before{opacity:1}
-.card > *{position:relative;z-index:1}
+.card > *{position:relative;z-index:1;transform:translateZ(26px)}
 .card .num{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--accent-2)}
 .icon-box{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:rgba(139,108,255,.14);border:1px solid rgba(167,139,250,.32);color:var(--accent-2);box-shadow:0 0 26px rgba(139,108,255,.14);flex:none}
 .icon-box svg{width:26px;height:26px}
@@ -193,11 +201,13 @@ img,svg{display:block;max-width:100%}
 .card p{font-size:15.5px;line-height:1.58;color:var(--muted);margin-top:9px}
 /* ---------- benefits bento ---------- */
 .benefits-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.benefit-lg{grid-column:span 3;padding:34px;min-height:232px}
-.benefit-sm{grid-column:span 2;min-height:214px}
-.benefit-lg h3{font-size:26px}
-.benefit-lg p{font-size:16px;max-width:420px}
-.benefit-visual{position:absolute;right:26px;bottom:22px;width:164px;height:96px;opacity:.9;pointer-events:none}
+.benefit-lg{grid-column:span 2;padding:32px}
+.benefit-sm{grid-column:span 2;padding:32px}
+.benefit-lg h3{font-size:25px}
+.benefit-sm h3{font-size:24px}
+.benefit-lg p,.benefit-sm p{font-size:16px;max-width:300px}
+.benefit-visual{position:absolute;right:26px;bottom:22px;width:164px;height:96px;opacity:.9;pointer-events:none;display:none}
+.benefit-lg .benefit-visual{display:block}
 .benefit-visual svg{width:100%;height:100%;overflow:visible}
 .benefit-visual .spark{stroke:var(--cyan);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320}
 .in .benefit-visual .spark{animation:draw 1.6s .3s cubic-bezier(.2,.8,.2,1) forwards}
@@ -253,24 +263,24 @@ img,svg{display:block;max-width:100%}
 .phone-input{margin:0 14px 16px;height:40px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.035);display:flex;align-items:center;padding:0 15px;font-size:12.5px;color:var(--muted)}
 /* ---------- features ---------- */
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature-card{padding:28px;min-height:190px;display:flex;flex-direction:column}
+.feature-card{padding:30px}
 .feature-head{display:flex;align-items:center;gap:16px}
-.feature-head h3{margin:0;font-size:20px}
-.feature-card p{margin-top:14px}
+.feature-head h3{margin:0;font-size:22px}
+.feature-card p{margin-top:16px;font-size:16px}
 /* ---------- why ---------- */
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.why-card{padding:28px;min-height:200px}
-.why-card h3{margin-top:16px}
+.why-card{padding:30px}
+.why-card h3{margin-top:16px;font-size:22px}
 .service-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
 .service-tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);color:var(--muted)}
 
 /* ---------- process ---------- */
-.process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
-.process-line{position:absolute;left:4%;right:4%;top:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(139,108,255,.45),rgba(92,225,230,.35),transparent);pointer-events:none}
-.step-card{padding:24px;min-height:250px;display:flex;flex-direction:column}
-.step-num{font-family:var(--mono);font-size:clamp(30px,3vw,40px);line-height:1;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step-card h3{font-size:20px;margin-top:18px}
-.step-card p{font-size:15px}
+.process-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;position:relative}
+.process-line{display:none}
+.step-card{grid-column:span 2;padding:30px}
+.step-num{font-family:var(--mono);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step-card h3{font-size:23px;margin-top:18px}
+.step-card p{font-size:16px}
 /* ---------- calculator ---------- */
 .calc-shell{border-radius:28px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(139,108,255,.09),rgba(17,20,29,.72) 42%,rgba(17,20,29,.72));padding:38px;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:start;position:relative;overflow:hidden}
 .calc-shell::before{content:"";position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(92,225,230,.16),transparent 68%);filter:blur(30px);pointer-events:none}
@@ -298,9 +308,23 @@ img,svg{display:block;max-width:100%}
 .calc-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .calc-actions .btn{justify-content:center;width:100%}
 .copy-status{font-size:12.5px;color:var(--cyan);min-height:18px;margin-top:8px}
+/* ---------- charts 3D ---------- */
+.charts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.chart-card{padding:26px;cursor:grab}
+.chart-card.dragging{cursor:grabbing}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chart-head h3{font-size:21px;font-weight:700;line-height:1.2;margin:0}
+.chart-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);border:1px solid var(--border-strong);background:rgba(139,108,255,.13);border-radius:999px;padding:5px 9px;white-space:nowrap;flex:none}
+.chart-wrap{position:relative;flex:1;min-height:0;margin-top:12px;border-radius:16px;background:radial-gradient(circle at 50% 100%,rgba(139,108,255,.14),transparent 66%),rgba(7,8,12,.55);border:1px solid var(--border);overflow:hidden}
+.chart-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
+.chart-wrap canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:14px}
+.chart-caption{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:12px}
 /* ---------- value ---------- */
 .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.value-card{padding:28px;min-height:250px}
+.value-card{padding:26px}
+.value-card .icon-box{width:48px;height:48px;border-radius:14px}
+.value-card h3{font-size:20px;margin-top:18px}
+.value-card p{font-size:15px;line-height:1.5;margin-top:8px}
 .value-callout{margin-top:26px;padding:24px 30px;border-radius:var(--radius);border:1px solid var(--border);border-left:3px solid var(--accent);background:rgba(17,20,29,.68);display:flex;align-items:center;gap:16px;font-size:clamp(18px,2vw,24px);font-weight:600;line-height:1.35;letter-spacing:-.01em}
 .value-callout i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);flex:none}
 /* ---------- faq ---------- */
@@ -365,16 +389,16 @@ img,svg{display:block;max-width:100%}
   .phone-wrap{order:2}
   .flow-grid .flow-steps{order:1}
   .why-grid,.features-grid{grid-template-columns:repeat(2,1fr)}
-  .process-grid{grid-template-columns:repeat(3,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .step-card{grid-column:auto}
   .process-line{display:none}
   .value-grid{grid-template-columns:repeat(2,1fr)}
   .calc-shell{grid-template-columns:1fr;gap:28px}
   .contact-grid{grid-template-columns:1fr;gap:28px}
   .compare-panel{grid-template-columns:1fr;gap:30px;padding:34px}
   .compare-visual{height:220px}
-  .benefits-grid{grid-template-columns:repeat(4,1fr)}
-  .benefit-lg{grid-column:span 2}
-  .benefit-sm{grid-column:span 2}
+  .benefits-grid{grid-template-columns:repeat(2,1fr)}
+  .benefit-lg,.benefit-sm{grid-column:auto}
 }
 @media (max-width:900px){
   .nav,.header-cta{display:none}
@@ -382,6 +406,10 @@ img,svg{display:block;max-width:100%}
   .section{padding:84px 0}
   .section-tight{padding:68px 0}
   .hero{padding:128px 0 70px;min-height:auto}
+  .benefits-grid,.features-grid,.why-grid,.process-grid,.value-grid{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:16px;padding:16px 18px 22px 0;margin:-12px -18px 0 0;scrollbar-width:none}
+  .benefits-grid::-webkit-scrollbar,.features-grid::-webkit-scrollbar,.why-grid::-webkit-scrollbar,.process-grid::-webkit-scrollbar,.value-grid::-webkit-scrollbar{display:none}
+  .benefits-grid > .card,.features-grid > .card,.why-grid > .card,.process-grid > .card,.value-grid > .card{flex:0 0 78vw;max-width:330px;scroll-snap-align:start;aspect-ratio:1/1;grid-column:auto}
+  .charts-grid{grid-template-columns:repeat(2,1fr);gap:16px}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -397,15 +425,15 @@ img,svg{display:block;max-width:100%}
   .fake-cards{display:none}
   .float-card{left:4px;bottom:-14px;padding:11px 13px}
   .float-badge{right:2px;top:-14px;font-size:11.5px;padding:9px 12px}
-  .hero-stage{min-height:440px;margin-top:12px}
+  .hero-stage{min-height:500px;margin-top:8px}
   .stage-ring{width:320px;height:320px}.stage-ring.r2{width:250px;height:250px}
   .stage-glow{width:320px;height:320px}
-  .benefits-grid,.features-grid,.why-grid,.value-grid{grid-template-columns:1fr}
-  .benefit-lg,.benefit-sm{grid-column:auto;min-height:0}
-  .benefit-visual{position:relative;right:auto;bottom:auto;margin-top:18px}
-  .process-grid{grid-template-columns:1fr}
-  .step-card{min-height:0;padding:22px}
-  .step-card h3{margin-top:12px}
+  .stage-hint{bottom:-4px;font-size:10px;padding:6px 11px}
+  .benefit-lg,.benefit-sm{grid-column:auto}
+  .benefit-visual{position:absolute;right:22px;bottom:18px;width:130px;height:76px;margin-top:0}
+  .step-card{grid-column:auto;padding:26px}
+  .step-card h3{margin-top:14px}
+  .charts-grid{grid-template-columns:1fr;gap:16px}
   .compare-panel{padding:24px}
   .compare-list li{font-size:15.5px}
   .phone{width:300px;height:560px;transform:none}
@@ -438,6 +466,7 @@ img,svg{display:block;max-width:100%}
     <nav class="nav" aria-label="Основная навигация">
       <a href="#benefits" data-nav="benefits">Польза</a>
       <a href="#flow" data-nav="flow">Заявки</a>
+      <a href="#charts" data-nav="charts">Графики</a>
       <a href="#why" data-nav="why">Почему я</a>
       <a href="#process" data-nav="process">Этапы</a>
       <a href="#calculator" data-nav="calculator">Калькулятор</a>
@@ -454,6 +483,7 @@ img,svg{display:block;max-width:100%}
   <a class="m-link" href="#benefits">Польза</a>
   <a class="m-link" href="#compare">Реклама и сайт</a>
   <a class="m-link" href="#flow">Заявки в мессенджер</a>
+  <a class="m-link" href="#charts">3D-графики</a>
   <a class="m-link" href="#why">Почему я</a>
   <a class="m-link" href="#process">Этапы работы</a>
   <a class="m-link" href="#calculator">Калькулятор</a>
@@ -507,6 +537,7 @@ img,svg{display:block;max-width:100%}
       <div class="stage-glow"></div>
       <div class="stage-ring"></div>
       <div class="stage-ring r2"></div>
+      <div class="stage-obj" id="stageObj">
       <div class="browser">
         <div class="browser-top">
           <span class="dots"><i></i><i></i><i></i></span>
@@ -543,6 +574,8 @@ img,svg{display:block;max-width:100%}
         </div>
       </div>
       <div class="float-badge"><i></i>Заявки не теряются</div>
+      </div>
+      <div class="stage-hint"><b>3D</b> покрутите объект — потяните мышью</div>
     </div>
   </div>
 </section>
@@ -564,6 +597,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>польза сайта</span>
       <h2 class="section-title">Что сайт приносит бизнесу</h2>
       <p class="lead">Пять понятных причин — коротко и без воды.</p>
+      <div class="drag-hint"><b>3D</b> потяните карточку, чтобы повернуть</div>
     </div>
     <div class="benefits-grid">
       <article class="card benefit-lg reveal tilt">
@@ -729,6 +763,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>возможности</span>
       <h2 class="section-title">Сайт — это не только заявки</h2>
       <p class="lead">Ещё и удобная витрина для вашего бизнеса, которая работает каждый день.</p>
+      <div class="drag-hint"><b>3D</b> карточки можно вращать — потяните за любую</div>
     </div>
     <div class="features-grid">
       <article class="card feature-card reveal tilt">
@@ -765,6 +800,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>обо мне</span>
       <h2 class="section-title">Почему заказать у меня</h2>
       <p class="lead">Сайты, автоматизация, SEO и реклама — в одних руках. Без сложных терминов и лишних подрядчиков.</p>
+      <div class="drag-hint"><b>3D</b> поверните карточку — наведите или потяните</div>
     </div>
     <div class="why-grid">
       <article class="card why-card reveal tilt">
@@ -813,6 +849,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>этапы</span>
       <h2 class="section-title">Как проходит работа</h2>
       <p class="lead">Пять шагов до работающего сайта. Вы всегда знаете, что происходит.</p>
+      <div class="drag-hint"><b>3D</b> потяните карточку, чтобы повернуть шаг</div>
     </div>
     <div class="process-grid">
       <div class="process-line" aria-hidden="true"></div>
@@ -840,6 +877,34 @@ img,svg{display:block;max-width:100%}
         <span class="step-num">05</span>
         <h3>Поддержка</h3>
         <p>Отвечу на вопросы и внесу первые правки после запуска.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="charts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i></i>3D-аналитика</span>
+      <h2 class="section-title">Заявки растут — <span class="grad-text">это видно</span></h2>
+      <p class="lead">Живые 3D-графики: потяните мышью или свайпом, чтобы повернуть. Данные на графиках — пример, чтобы показать, как это выглядит.</p>
+      <div class="drag-hint"><b>3D</b> графики можно крутить — потяните или свайпните</div>
+    </div>
+    <div class="charts-grid">
+      <article class="card chart-card reveal" data-chart-card>
+        <div class="chart-head"><h3>Заявки с сайта</h3><span class="chart-badge">3D · свайп</span></div>
+        <div class="chart-wrap"><canvas class="chart-canvas" data-chart="bars" tabindex="0" role="img" aria-label="3D-график роста заявок с сайта, демонстрационные данные. Стрелки — повернуть график."></canvas></div>
+        <p class="chart-caption">Пример: как растут обращения после запуска сайта и рекламы.</p>
+      </article>
+      <article class="card chart-card reveal" style="--d:.08s" data-chart-card>
+        <div class="chart-head"><h3>Посетители → заявки</h3><span class="chart-badge">3D · свайп</span></div>
+        <div class="chart-wrap"><canvas class="chart-canvas" data-chart="line" tabindex="0" role="img" aria-label="3D-линейный график: от посетителей к заявкам, демонстрационные данные. Стрелки — повернуть график."></canvas></div>
+        <p class="chart-caption">Пример: сайт ведёт человека от интереса к заявке.</p>
+      </article>
+      <article class="card chart-card reveal" style="--d:.16s" data-chart-card>
+        <div class="chart-head"><h3>Без сайта / с сайтом</h3><span class="chart-badge">3D · свайп</span></div>
+        <div class="chart-wrap"><canvas class="chart-canvas" data-chart="compare" tabindex="0" role="img" aria-label="3D-график сравнения: без сайта и с сайтом, демонстрационные данные. Стрелки — повернуть график."></canvas></div>
+        <p class="chart-caption">Пример: с сайтом реклама приводит больше заявок.</p>
       </article>
     </div>
   </div>
@@ -898,6 +963,7 @@ img,svg{display:block;max-width:100%}
       <span class="eyebrow"><i></i>честно о цене</span>
       <h2 class="section-title">За что вы платите</h2>
       <p class="lead">Не за страницы — за результат. Вот из чего складывается работа.</p>
+      <div class="drag-hint"><b>3D</b> покрутите карточки — потяните за любую</div>
     </div>
     <div class="value-grid">
       <article class="card value-card reveal tilt">
@@ -1018,6 +1084,7 @@ img,svg{display:block;max-width:100%}
     <nav class="footer-links" aria-label="Навигация в подвале">
       <a href="#benefits">Польза</a>
       <a href="#flow">Заявки</a>
+      <a href="#charts">Графики</a>
       <a href="#why">Почему я</a>
       <a href="#calculator">Калькулятор</a>
       <a href="#faq">Вопросы</a>
@@ -1187,24 +1254,69 @@ img,svg{display:block;max-width:100%}
     }
   }
 
-  /* card spotlight + tilt */
+  /* card spotlight + 3D rotation: hover tilt and drag */
   var cards = $$('.card');
-  if (finePointer && !reduced) {
+  if (finePointer) {
     cards.forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();
         card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
-      if (card.classList.contains('tilt')) {
-        card.addEventListener('pointermove', function (e) {
-          var r = card.getBoundingClientRect();
-          var rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-          var ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
-        });
-        card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    });
+  }
+  if (!reduced) {
+    cards.forEach(function (card) {
+      if (card.classList.contains('chart-card')) return;
+      var baseRx = 0, baseRy = 0, rx = 0, ry = 0;
+      var dragging = false, moved = false, sx = 0, sy = 0, startRx = 0, startRy = 0;
+      function apply() {
+        card.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       }
+      function applyBase() { rx = baseRx; ry = baseRy; apply(); }
+      if (finePointer) {
+        card.addEventListener('pointermove', function (e) {
+          if (dragging) return;
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          rx = baseRx + py * -8;
+          ry = baseRy + px * 10;
+          apply();
+        });
+        card.addEventListener('pointerleave', function () { if (!dragging) applyBase(); });
+      }
+      card.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        /* на телефоне карточки в свайп-ряду листаются пальцем, а не крутятся */
+        if (e.pointerType !== 'mouse' && window.matchMedia('(max-width: 900px)').matches && card.closest('.benefits-grid,.features-grid,.why-grid,.process-grid,.value-grid')) return;
+        dragging = true; moved = false;
+        sx = e.clientX; sy = e.clientY; startRx = baseRx; startRy = baseRy;
+        card.classList.add('dragging');
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        rx = Math.max(-34, Math.min(34, startRx - dy * 0.35));
+        ry = Math.max(-60, Math.min(60, startRy + dx * 0.42));
+        apply();
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('dragging');
+        if (moved) { baseRx = rx; baseRy = ry; } else { applyBase(); }
+      }
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', function () {
+        dragging = false; card.classList.remove('dragging'); applyBase();
+      });
+      card.addEventListener('dblclick', function () { baseRx = 0; baseRy = 0; applyBase(); });
+      card.setAttribute('title', 'Потяните, чтобы повернуть карточку');
+      applyBase();
     });
   }
 
@@ -1226,20 +1338,57 @@ img,svg{display:block;max-width:100%}
     document.addEventListener('pointerleave', function () { cursorGlow.classList.remove('on'); });
   }
 
-  /* hero stage parallax */
+  /* hero stage: draggable 3D object with hover parallax */
   var stage = $('#heroStage');
-  if (stage && finePointer && !reduced) {
+  var stageObj = $('#stageObj');
+  if (stage && stageObj && !reduced) {
+    var sBaseRx = 2, sBaseRy = -7, sRx = 2, sRy = -7;
+    var sDragging = false, sMoved = false, sSX = 0, sSY = 0, sStartRx = 2, sStartRy = -7;
+    function applyStage() {
+      stage.style.setProperty('--rx', sRx.toFixed(2));
+      stage.style.setProperty('--ry', sRy.toFixed(2));
+    }
+    function baseStage() { sRx = sBaseRx; sRy = sBaseRy; applyStage(); }
+    if (finePointer) {
+      stage.addEventListener('pointermove', function (e) {
+        if (sDragging) return;
+        var r = stage.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        sRx = sBaseRx + py * -10;
+        sRy = sBaseRy + px * 18;
+        applyStage();
+      });
+      stage.addEventListener('pointerleave', function () { if (!sDragging) baseStage(); });
+    }
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      sDragging = true; sMoved = false;
+      sSX = e.clientX; sSY = e.clientY; sStartRx = sBaseRx; sStartRy = sBaseRy;
+      stage.classList.add('dragging');
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
     stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      stage.style.setProperty('--rx', (py * -6).toFixed(2));
-      stage.style.setProperty('--ry', (px * 9).toFixed(2));
+      if (!sDragging) return;
+      var dx = e.clientX - sSX, dy = e.clientY - sSY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) sMoved = true;
+      sRy = sStartRy + dx * 0.5;
+      sRx = Math.max(-42, Math.min(42, sStartRx - dy * 0.35));
+      applyStage();
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    function endStage() {
+      if (!sDragging) return;
+      sDragging = false;
+      stage.classList.remove('dragging');
+      if (sMoved) { sBaseRx = sRx; sBaseRy = sRy; } else { baseStage(); }
+    }
+    stage.addEventListener('pointerup', endStage);
+    stage.addEventListener('pointercancel', function () {
+      sDragging = false; stage.classList.remove('dragging'); baseStage();
     });
-    stage.addEventListener('pointerleave', function () {
-      stage.style.setProperty('--rx', '0');
-      stage.style.setProperty('--ry', '0');
-    });
+    stage.addEventListener('dblclick', function () { sBaseRx = 2; sBaseRy = -7; baseStage(); });
+    applyStage();
   }
 
   /* particles canvas */
@@ -1332,6 +1481,24 @@ img,svg{display:block;max-width:100%}
   if (tabBad && tabGood) {
     tabBad.addEventListener('click', function () { showCompare(false); });
     tabGood.addEventListener('click', function () { showCompare(true); });
+  }
+  /* свайп по блоку «Без сайта / С сайтом» */
+  var compareSection = $('#compare');
+  if (compareSection && tabBad && tabGood) {
+    var cmpSX = 0, cmpSY = 0, cmpDown = false;
+    compareSection.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('.seg')) return;
+      cmpDown = true; cmpSX = e.clientX; cmpSY = e.clientY;
+    });
+    compareSection.addEventListener('pointerup', function (e) {
+      if (!cmpDown) return;
+      cmpDown = false;
+      var dx = e.clientX - cmpSX, dy = e.clientY - cmpSY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        showCompare(dx < 0);
+      }
+    });
+    compareSection.addEventListener('pointercancel', function () { cmpDown = false; });
   }
 
   /* ---------- flow step auto highlight + phone in-view ---------- */
@@ -1520,6 +1687,306 @@ img,svg{display:block;max-width:100%}
   }
   if (copyBriefBtn && briefText) copyBriefBtn.addEventListener('click', function () {
     copyText(briefText.value).then(function (ok) { flash(briefStatus, ok ? 'Скопировано — вставьте в Telegram' : 'Не удалось скопировать. Скопируйте текст вручную.'); });
+  });
+})();
+
+(function () {
+  'use strict';
+  var canvases = Array.prototype.slice.call(document.querySelectorAll('.chart-canvas'));
+  if (!canvases.length) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FONT = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+
+  var PAL_VIOLET = { top: '#d9ceff', front: '#8b6cff', back: '#5b3fc4', sideL: '#7054dd', sideR: '#4a3399', glow: 'rgba(139,108,255,.55)' };
+  var PAL_CYAN = { top: '#b9fbf7', front: '#5ce1e6', back: '#2a9dab', sideL: '#3fc3cc', sideR: '#1f7f8c', glow: 'rgba(92,225,230,.5)' };
+  var PAL_MUTED = { top: '#9aa3b5', front: '#5f6a80', back: '#3b4354', sideL: '#4d576b', sideR: '#313848', glow: 'rgba(154,163,181,.22)' };
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  canvases.forEach(function (canvas) {
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var type = canvas.getAttribute('data-chart');
+    var card = canvas.closest('.chart-card') || canvas.parentElement;
+    var W = 0, H = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var yaw = -0.62, pitch = 0.56;
+    var progress = reduced ? 1 : 0;
+    var started = false;
+    var raf = null;
+    var dragging = false, sx = 0, sy = 0, syaw = 0, spitch = 0;
+
+    var barsValues = [0.36, 0.5, 0.44, 0.64, 0.8, 0.98];
+    var lineValues = [0.16, 0.34, 0.28, 0.5, 0.72, 0.96];
+    var compareA = [0.24, 0.34, 0.2];
+    var compareB = [0.56, 0.74, 0.9];
+
+    function resize() {
+      var host = canvas.parentElement;
+      if (!host) return;
+      var r = host.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function projector() {
+      var cy = Math.cos(yaw), sy = Math.sin(yaw);
+      var cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var scale = Math.min(W, H) * 0.43;
+      var ox = W * 0.5, oy = H * 0.68;
+      return function (x, y, z) {
+        var x1 = x * cy + z * sy;
+        var z1 = -x * sy + z * cy;
+        var y2 = -y * cp + z1 * sp;
+        return [ox + x1 * scale, oy + y2 * scale, z1];
+      };
+    }
+
+    function poly(pts, fill) {
+      ctx.beginPath();
+      for (var i = 0; i < pts.length; i++) {
+        if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]);
+        else ctx.lineTo(pts[i][0], pts[i][1]);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    }
+
+    function drawFloor(P, x0, x1, z0, z1) {
+      poly([P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)], 'rgba(139,108,255,0.05)');
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,0.075)';
+      var stepsX = 6, stepsZ = 4, i, x, z, a, b;
+      for (i = 0; i <= stepsX; i++) {
+        x = x0 + (x1 - x0) * i / stepsX;
+        a = P(x, 0, z0); b = P(x, 0, z1);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+      for (i = 0; i <= stepsZ; i++) {
+        z = z0 + (z1 - z0) * i / stepsZ;
+        a = P(x0, 0, z); b = P(x1, 0, z);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+    }
+
+    function drawBar(P, cx, cz, w, d, hgt, pal) {
+      var x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2;
+      var faces = [
+        { pts: [P(x0, hgt, z0), P(x1, hgt, z0), P(x1, hgt, z1), P(x0, hgt, z1)], color: pal.top, z: (P(x0, hgt, z0)[2] + P(x1, hgt, z1)[2]) / 2 },
+        { pts: [P(x0, 0, z1), P(x1, 0, z1), P(x1, hgt, z1), P(x0, hgt, z1)], color: pal.front, z: P(cx, 0, z1)[2] },
+        { pts: [P(x0, 0, z0), P(x1, 0, z0), P(x1, hgt, z0), P(x0, hgt, z0)], color: pal.back, z: P(cx, 0, z0)[2] },
+        { pts: [P(x0, 0, z0), P(x0, 0, z1), P(x0, hgt, z1), P(x0, hgt, z0)], color: pal.sideL, z: P(x0, 0, cz)[2] },
+        { pts: [P(x1, 0, z0), P(x1, 0, z1), P(x1, hgt, z1), P(x1, hgt, z0)], color: pal.sideR, z: P(x1, 0, cz)[2] }
+      ];
+      faces.sort(function (a, b) { return a.z - b.z; });
+      ctx.save();
+      ctx.shadowColor = pal.glow;
+      ctx.shadowBlur = 14;
+      for (var i = 0; i < faces.length; i++) poly(faces[i].pts, faces[i].color);
+      ctx.restore();
+    }
+
+    function drawBars() {
+      var P = projector();
+      drawFloor(P, -1.35, 1.35, -0.55, 0.55);
+      var n = barsValues.length, gap = 0.44, w = 0.21, d = 0.28;
+      var start = -((n - 1) * gap) / 2;
+      var list = [];
+      for (var i = 0; i < n; i++) {
+        var local = clamp((progress - i * 0.075) / (1 - 0.075 * (n - 1)), 0, 1);
+        local = easeOut(local);
+        var cx = start + i * gap;
+        list.push({ cx: cx, h: Math.max(0.002, barsValues[i] * 1.22 * local), pal: i === n - 1 ? PAL_CYAN : PAL_VIOLET, z: P(cx, 0, 0)[2] });
+      }
+      list.sort(function (a, b) { return a.z - b.z; });
+      for (var k = 0; k < list.length; k++) drawBar(P, list[k].cx, 0, w, d, list[k].h, list[k].pal);
+    }
+
+    function drawLine() {
+      var P = projector();
+      drawFloor(P, -1.35, 1.35, -0.55, 0.55);
+      var n = lineValues.length, start = -1.0, step = 2.0 / (n - 1);
+      var pts = [], base = [], i;
+      for (i = 0; i < n; i++) {
+        var x = start + i * step;
+        var top = P(x, lineValues[i] * 1.15, 0);
+        var bot = P(x, 0, 0);
+        pts.push([top[0], top[1]]);
+        base.push([bot[0], bot[1]]);
+      }
+      var pos = progress * (n - 1);
+      var count = Math.min(n - 1, Math.floor(pos));
+      var frac = Math.max(0, Math.min(1, pos - count));
+      var px = pts[count][0], py = pts[count][1];
+      if (frac > 0 && count < n - 1) {
+        px = pts[count][0] + (pts[count + 1][0] - pts[count][0]) * frac;
+        py = pts[count][1] + (pts[count + 1][1] - pts[count][1]) * frac;
+      }
+      var bx = base[count][0], by = base[count][1];
+      if (frac > 0 && count < n - 1) {
+        bx = base[count][0] + (base[count + 1][0] - base[count][0]) * frac;
+        by = base[count][1] + (base[count + 1][1] - base[count][1]) * frac;
+      }
+      if (progress > 0) {
+        var area = [base[0], pts[0]];
+        for (i = 1; i <= count; i++) area.push(pts[i]);
+        area.push([px, py], [bx, by]);
+        var minY = H;
+        for (i = 0; i < area.length; i++) if (area[i][1] < minY) minY = area[i][1];
+        var grad = ctx.createLinearGradient(0, minY, 0, H * 0.92);
+        grad.addColorStop(0, 'rgba(139,108,255,0.32)');
+        grad.addColorStop(1, 'rgba(139,108,255,0.015)');
+        poly(area, grad);
+      }
+      ctx.save();
+      ctx.lineWidth = 3.2;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      var lg = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[n - 1][0], pts[n - 1][1]);
+      lg.addColorStop(0, '#8b6cff');
+      lg.addColorStop(0.6, '#8b9cff');
+      lg.addColorStop(1, '#5ce1e6');
+      ctx.strokeStyle = lg;
+      ctx.shadowColor = 'rgba(92,225,230,0.55)';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (i = 1; i <= count; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      if (frac > 0 && count < n - 1) ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.restore();
+
+      for (i = 0; i < n; i++) {
+        var reached = i <= pos + 0.001;
+        var alpha = i <= count ? 1 : (i === count + 1 && frac > 0 ? frac : 0);
+        if (!reached && alpha <= 0) continue;
+        var cxp = i <= count ? pts[i][0] : px;
+        var cyp = i <= count ? pts[i][1] : py;
+        ctx.save();
+        ctx.globalAlpha = i <= count ? 1 : alpha;
+        ctx.beginPath();
+        ctx.arc(cxp, cyp, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = i === n - 1 ? '#5ce1e6' : '#d9ceff';
+        ctx.shadowColor = 'rgba(92,225,230,0.7)';
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawCompare() {
+      var P = projector();
+      drawFloor(P, -1.35, 1.35, -0.55, 0.55);
+      var groups = [
+        { cx: -0.64, vals: compareA, pal: PAL_MUTED },
+        { cx: 0.64, vals: compareB, pal: null }
+      ];
+      var list = [], idx = 0, gi, i;
+      for (gi = 0; gi < groups.length; gi++) {
+        var g = groups[gi];
+        for (i = 0; i < g.vals.length; i++) {
+          var local = clamp((progress - idx * 0.075) / (1 - 0.075 * 5), 0, 1);
+          local = easeOut(local);
+          var cx = g.cx + (i - 1) * 0.27;
+          var pal = g.pal || (i === g.vals.length - 1 ? PAL_CYAN : PAL_VIOLET);
+          list.push({ cx: cx, h: Math.max(0.002, g.vals[i] * 1.22 * local), pal: pal, z: P(cx, 0, 0)[2] });
+          idx++;
+        }
+      }
+      list.sort(function (a, b) { return a.z - b.z; });
+      for (i = 0; i < list.length; i++) drawBar(P, list[i].cx, 0, 0.2, 0.27, list[i].h, list[i].pal);
+
+      ctx.save();
+      ctx.font = FONT;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      var p1 = P(-0.64, 0, 0.72);
+      var p2 = P(0.64, 0, 0.72);
+      ctx.fillStyle = 'rgba(154,163,181,0.95)';
+      ctx.fillText('Без сайта', p1[0], p1[1]);
+      ctx.fillStyle = 'rgba(196,181,253,0.98)';
+      ctx.fillText('С сайтом', p2[0], p2[1]);
+      ctx.restore();
+    }
+
+    function draw() {
+      if (!ctx || !W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      if (type === 'bars') drawBars();
+      else if (type === 'line') drawLine();
+      else if (type === 'compare') drawCompare();
+    }
+
+    function startAnim() {
+      if (started) return;
+      started = true;
+      if (reduced) { progress = 1; draw(); return; }
+      var t0 = null, dur = 1500;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var t = Math.min(1, (ts - t0) / dur);
+        progress = easeOut(t);
+        draw();
+        if (t < 1) raf = window.requestAnimationFrame(step);
+        else raf = null;
+      }
+      raf = window.requestAnimationFrame(step);
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      syaw = yaw; spitch = pitch;
+      card.classList.add('dragging');
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      yaw = syaw + dx * 0.013;
+      pitch = clamp(spitch + dy * 0.006, 0.24, 0.98);
+      draw();
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    function endDrag() { if (!dragging) return; dragging = false; card.classList.remove('dragging'); }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('dblclick', function () { yaw = -0.62; pitch = 0.56; draw(); });
+    canvas.addEventListener('keydown', function (e) {
+      var handled = true;
+      if (e.key === 'ArrowLeft') yaw -= 0.14;
+      else if (e.key === 'ArrowRight') yaw += 0.14;
+      else if (e.key === 'ArrowUp') pitch = clamp(pitch - 0.06, 0.24, 0.98);
+      else if (e.key === 'ArrowDown') pitch = clamp(pitch + 0.06, 0.24, 0.98);
+      else handled = false;
+      if (handled) { e.preventDefault(); draw(); }
+    });
+
+    if ('ResizeObserver' in window && canvas.parentElement) {
+      var ro = new ResizeObserver(function () { resize(); });
+      ro.observe(canvas.parentElement);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+    resize();
+
+    if (reduced) { startAnim(); return; }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { startAnim(); io.unobserve(canvas); }
+        });
+      }, { threshold: 0.3, rootMargin: '0px 0px -5% 0px' });
+      io.observe(canvas);
+    } else {
+      startAnim();
+    }
   });
 })();
 
